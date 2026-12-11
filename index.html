@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e17">
+  <title>Neon Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span>Best</span><strong id="best">0</strong></div>
+      <button id="pauseBtn" aria-label="Pause">II</button>
+    </header>
+
+    <section id="stage">
+      <div id="board">
+        <canvas id="canvas"></canvas>
+
+        <div class="overlay" id="menu">
+          <h1>NEON<br>SNAKE</h1>
+          <p id="status">Loading C++ game...</p>
+          <button class="big" id="playBtn" disabled>Play</button>
+          <p class="hint">Swipe, tap the arrows, or use arrow keys / WASD</p>
+        </div>
+
+        <div class="overlay hidden" id="paused">
+          <h2>Paused</h2>
+          <button class="big" id="resumeBtn">Resume</button>
+          <button class="link" id="quitBtn">Main menu</button>
+        </div>
+
+        <div class="overlay hidden" id="over">
+          <h2 id="overTitle">Game Over</h2>
+          <p id="final"></p>
+          <button class="big" id="restartBtn">Restart</button>
+          <button class="link" id="menuBtn">Main menu</button>
+        </div>
+      </div>
+    </section>
+
+    <nav id="pad">
+      <button data-dir="0" class="up"    aria-label="Up">&#9650;</button>
+      <button data-dir="3" class="left"  aria-label="Left">&#9664;</button>
+      <button data-dir="2" class="down"  aria-label="Down">&#9660;</button>
+      <button data-dir="1" class="right" aria-label="Right">&#9654;</button>
+    </nav>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

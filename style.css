@@ -1,0 +1,114 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: radial-gradient(circle at top, #17233a, #0a0e17 60%);
+  color: #e8f0ff;
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+  touch-action: none;             /* stop the page scrolling while swiping */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  height: 100vh;
+  height: 100dvh;                 /* real visible height on phones */
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+}
+
+header { display: flex; gap: 10px; }
+.stat {
+  flex: 1;
+  background: #131b2b;
+  border: 1px solid #24324d;
+  border-radius: 14px;
+  padding: 6px 14px;
+}
+.stat span { display: block; font-size: 11px; color: #8fa3c7; text-transform: uppercase; }
+.stat strong { font-size: 24px; color: #4ae878; }
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid #24324d;
+  background: #131b2b;
+  border-radius: 14px;
+  touch-action: none;
+}
+button:active { transform: scale(0.94); }
+#pauseBtn { width: 56px; font-weight: 800; }
+
+#stage { min-height: 0; display: grid; place-items: center; container-type: size; }
+#board {
+  position: relative;
+  width: min(100cqw, 100cqh);     /* largest square that fits */
+  aspect-ratio: 1;
+  border: 2px solid #2d6b55;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(74, 232, 120, 0.18);
+}
+canvas { display: block; width: 100%; height: 100%; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+  background: rgba(7, 11, 20, 0.82);
+}
+.hidden { display: none; }
+h1 { font-size: 44px; line-height: 1; color: #4ae878; text-shadow: 0 0 20px #1fa355; }
+h2 { font-size: 34px; }
+p { color: #b7c6e3; }
+.hint { font-size: 13px; }
+
+.big {
+  min-width: 180px;
+  padding: 14px 24px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #04170c;
+  background: #4ae878;
+  border: 0;
+  border-radius: 999px;
+}
+.big:disabled { opacity: 0.4; }
+.link { padding: 8px 18px; }
+
+#pad {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  grid-template-rows: repeat(2, 56px);
+  gap: 8px;
+  justify-content: center;
+}
+#pad button { font-size: 22px; }
+.up    { grid-area: 1 / 2; }
+.left  { grid-area: 2 / 1; }
+.down  { grid-area: 2 / 2; }
+.right { grid-area: 2 / 3; }
+
+/* Phone turned sideways: arrows move to the right of the board */
+@media (orientation: landscape) and (max-height: 600px) {
+  #app {
+    max-width: none;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+  }
+  header { grid-column: 2; grid-row: 1; }
+  #stage { grid-column: 1; grid-row: 1 / 3; }
+  #pad   { grid-column: 2; grid-row: 2; align-content: center; }
+}
