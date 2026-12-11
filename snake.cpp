@@ -14,7 +14,7 @@ constexpr int   COLS = 18, ROWS = 18;     // board size in cells
 constexpr int   CELL = 36;                // pixels per cell
 constexpr int   W = COLS * CELL, H = ROWS * CELL;
 constexpr int   MAX_LEN = COLS * ROWS;
-constexpr float START_DELAY = 0.140f;     // seconds per move at the start
+constexpr float START_DELAY = 0.14f;     // seconds per move at the start
 constexpr float MIN_DELAY   = 0.080f;     // fastest speed
 constexpr float SPEED_UP    = 0.003f;     // faster after each food
 
